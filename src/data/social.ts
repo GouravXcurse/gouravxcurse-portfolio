@@ -12,6 +12,13 @@ export interface SocialLink {
  */
 export const socialLinks: SocialLink[] = [
   {
+    id: "gmail",
+    label: "Gmail",
+    handle: "gouravkosti911@gmail.com",
+    url: "mailto:gouravkosti911@gmail.com",
+    icon: "mail",
+  },
+  {
     id: "github",
     label: "GitHub",
     handle: "@GouravXcurse",

@@ -254,7 +254,7 @@ const models: ProjectData[] = [
     shortTitle: "Solar Monitor",
     category: "IoT & Energy",
     tags: ["ESP32", "Dual INA219", "LCD", "HW-736", "Dashboard"],
-    status: "Hardware Context Defined — Interactive Sim",
+    status: "ESP32 firmware · Simulated 3D demo",
     isConceptSimulation: true,
     accent: "#D9B472",
     accentMuted: "rgba(217, 180, 114, 0.12)",
@@ -276,7 +276,7 @@ const models: ProjectData[] = [
     ],
     softwareArchitecture: [
       "Consistent simulated power model deriving current, voltage, power, and battery state-of-charge",
-      "Web-based monitoring dashboard concept with historical trend charting",
+      "ESP32-hosted dashboard with one-second samples, a 300-point history and CSV exports",
       "LCD screen canvas mirroring live simulated readings inside the 3D scene",
       "Day/night and sunlight slider controls for testing generation vs. load scenarios",
     ],
@@ -321,7 +321,7 @@ const models: ProjectData[] = [
       },
     ],
     challenges: [
-      "Assigning unique I2C addresses cleanly when operating two INA219 sensors on the same bus",
+      "Reading two INA219 sensors on independent I2C buses, including identical device addresses",
       "Verifying safe voltage limits and common grounding across solar, battery, and logic sections",
       "Keeping LCD updates legible without blocking periodic telemetry logging",
     ],
@@ -331,12 +331,12 @@ const models: ProjectData[] = [
     ],
     futureImprovements: [
       "Document verified I2C address map and complete wiring diagram",
-      "Add persistent time-series logging to compare multi-day irradiance profiles",
+      "Extend the seven-day energy ledger with longer-term time-series storage",
       "Integrate over-discharge / thermal threshold alerting on the dashboard",
       "Explore enclosure weatherproofing for outdoor panel monitoring trials",
     ],
-    repoUrl: null,
-    docsUrl: null,
+    repoUrl: "https://github.com/GouravXcurse/Smart-Solar-Monitor",
+    docsUrl: "https://github.com/GouravXcurse/Smart-Solar-Monitor#quick-start",
     relatedSkillIds: ["esp32", "i2c", "sensors", "iot", "circuit-design", "python", "embedded-c"],
     route: "/projects/smart-solar-monitor",
     simulationNotice:

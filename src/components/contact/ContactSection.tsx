@@ -50,7 +50,7 @@ export function ContactSection() {
               Let’s build together
             </h2>
             <p className="mt-5 max-w-sm text-sm md:text-base leading-relaxed text-[var(--fg-secondary)]">
-              Open to internships and collaborations in embedded systems and robotics. Message me on Instagram or explore my work on GitHub.
+              Open to internships and collaborations in embedded systems and robotics. Email me, message me on Instagram or explore my work on GitHub.
             </p>
           </FadeUp>
 
@@ -84,13 +84,13 @@ export function ContactSection() {
         <FadeUp delay={0.1} className="lg:col-span-6 lg:self-center">
           <div className="border-t border-[var(--border-strong)]">
             {getActiveSocialLinks().map(s => (
-              <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer"
+              <a key={s.id} href={s.url} target={s.icon === "mail" ? undefined : "_blank"} rel="noopener noreferrer"
                 onClick={() => soundEngine.play("transition")}
                 className="group flex items-center gap-4 border-b border-[var(--border-strong)] py-7 hover:text-[var(--accent)]">
                 <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-strong)] text-[var(--accent)]">
                   <SocialIcon kind={s.icon} />
                 </span>
-                <span className="flex-1">
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                   <span className="block text-xl font-medium">{s.label}</span>
                   <span className="font-mono-tech text-sm text-[var(--fg-secondary)]">{s.handle}</span>
                 </span>

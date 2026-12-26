@@ -69,7 +69,7 @@ export function CommandPalette() {
       { id: "nav-skills", group: "Navigate", label: "Skills & Tech Loadout", subtitle: "Interactive Visualizers", icon: <Cpu className="h-4 w-4" />, action: () => { router.push("/#skills"); close(); } },
       { id: "nav-projects", group: "Navigate", label: "Projects", subtitle: "Selected engineering work", icon: <ArrowUpRight className="h-4 w-4" />, action: () => { router.push("/#projects"); close(); } },
       { id: "nav-lab", group: "Navigate", label: "Virtual Engineering Lab", subtitle: "3D Bench & Terminal", icon: <Terminal className="h-4 w-4" />, action: () => { router.push("/lab"); close(); } },
-      { id: "nav-contact", group: "Navigate", label: "Contact", subtitle: "GitHub and Instagram", icon: <ArrowUpRight className="h-4 w-4" />, action: () => { router.push("/#contact"); close(); } },
+      { id: "nav-contact", group: "Navigate", label: "Contact", subtitle: "Gmail, GitHub and Instagram", icon: <ArrowUpRight className="h-4 w-4" />, action: () => { router.push("/#contact"); close(); } },
     ];
     const proj: CommandItem[] = projects.map((p) => ({
       id: `proj-${p.slug}`,

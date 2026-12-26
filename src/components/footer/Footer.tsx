@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowUp, Github, Instagram, Linkedin, MessageCircle, SlidersHorizontal } from "lucide-react";
+import { ArrowUp, Github, Instagram, Linkedin, Mail, MessageCircle, SlidersHorizontal } from "lucide-react";
 import { profile } from "@/data/profile";
 import { featuredProjects as projects } from "@/data/projects";
 import { getActiveSocialLinks } from "@/data/social";
@@ -48,7 +48,9 @@ export function Footer() {
             <div className="mt-6 flex flex-wrap items-center gap-2.5">
               {getActiveSocialLinks().map((s) => {
                 const icon =
-                  s.icon === "github" ? (
+                  s.icon === "mail" ? (
+                    <Mail className="h-4 w-4" />
+                  ) : s.icon === "github" ? (
                     <Github className="h-4 w-4" />
                   ) : s.icon === "linkedin" ? (
                     <Linkedin className="h-4 w-4" />
@@ -59,7 +61,7 @@ export function Footer() {
                   <a
                     key={s.id}
                     href={s.url}
-                    target="_blank"
+                    target={s.icon === "mail" ? undefined : "_blank"}
                     rel="noopener noreferrer"
                     aria-label={s.label}
                     className="anime-btn flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--fg)] hover:border-[var(--accent)] hover:text-[var(--accent)]"

@@ -50,7 +50,7 @@ export function RecruiterSnapshot() {
       <div className="mx-auto max-w-[1440px]">
         <div className="hidden print:block">
           <h1>{profile.name}</h1>
-          {getActiveSocialLinks().map(link=><p key={link.id}>{link.url}</p>)}
+          {getActiveSocialLinks().map(link=><p key={link.id}>{link.icon === "mail" ? link.handle : link.url}</p>)}
         </div>
         <FadeUp className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>

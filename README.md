@@ -22,7 +22,7 @@ I explore digital design, wireless communication and embedded systems through in
 
 **[More Projects](https://gouravxcurse-portfolio.vercel.app/projects)** · OFDM Communication Simulator · Smart Solar Power Monitor · ESP32 Smart Greenhouse
 
-**Simulation repositories** · [RV32I Processor](https://github.com/GouravXcurse/RV32I-Processor) · [OFDM Simulator](https://github.com/GouravXcurse/OFDM-Simulator) · [ESP32 Greenhouse](https://github.com/GouravXcurse/ESP32-Greenhouse)
+**Project repositories** · [SmartSolar](https://github.com/GouravXcurse/Smart-Solar-Monitor) · [RV32I Processor](https://github.com/GouravXcurse/RV32I-Processor) · [OFDM Simulator](https://github.com/GouravXcurse/OFDM-Simulator) · [ESP32 Greenhouse](https://github.com/GouravXcurse/ESP32-Greenhouse)
 
 The walkthroughs use a test program and recorded simulation results. Original MIT project credits belong to EE-VLSI (RISC-V reference material), Sohan (OFDM) and Nima Taraghi (greenhouse).
 

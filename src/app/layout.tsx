@@ -60,7 +60,7 @@ export default function RootLayout({
     description: profile.shortBio,
     knowsAbout: profile.interests,
     url: profile.siteUrl,
-    sameAs: getActiveSocialLinks().map(link => link.url),
+    sameAs: getActiveSocialLinks().filter((s) => s.icon !== "mail").map(link => link.url),
   };
 
   return (
