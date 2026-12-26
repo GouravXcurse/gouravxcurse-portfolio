@@ -66,7 +66,7 @@ export function ProjectCaseStudyShell({
           <p className="mt-10 font-mono-tech text-xs text-[#B8B9BC]">
             {project.index} · {project.category}
           </p>
-          <h1 className="mt-3 max-w-4xl font-display text-[clamp(2.8rem,7vw,6.2rem)] font-semibold leading-[0.96] tracking-[-0.042em] text-[#F4F2ED]">
+          <h1 style={project.slug === "ofdm-simulator" ? {fontSize: "clamp(1.6rem, min(10vw, max(2.4rem, 5.2vw)), 5.2rem)"} : undefined} className="mt-3 max-w-4xl font-display text-[clamp(2.8rem,7vw,6.2rem)] font-semibold leading-[0.96] tracking-[-0.042em] text-[#F4F2ED]">
             {project.title}
           </h1>
           <p className="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-[#B8B9BC]">
@@ -87,7 +87,7 @@ export function ProjectCaseStudyShell({
               </p>
             </div>
             <div>
-              <p className="text-xs text-[var(--fg-muted)]">Focus Areas</p>
+              <p className="text-xs text-[var(--fg-muted)]">{project.simulation ? "Technology stack" : "Focus Areas"}</p>
               <p className="mt-1 text-sm text-[var(--fg-secondary)]">
                 {project.tags.join(" · ")}
               </p>
@@ -107,7 +107,7 @@ export function ProjectCaseStudyShell({
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent)] hover:underline"
                   >
-                    Source Code <ExternalLink className="h-3.5 w-3.5" />
+                    GitHub repository <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 )}
                 {project.docsUrl && (
@@ -144,7 +144,29 @@ export function ProjectCaseStudyShell({
           </FadeUp>
         </div>
 
-        {/* Dedicated {project.demoTitle ? "Interactive walkthrough" : "Interactive 3D Demonstration"} Section */}
+        {project.simulation && (
+          <section className="grid items-center gap-10 border-b border-[var(--border-subtle)] py-16 lg:grid-cols-2">
+            <FadeUp>
+              <h2 className="font-display text-3xl font-semibold tracking-tight">Verified simulation results</h2>
+              <ul className="mt-6 divide-y divide-[var(--border-subtle)] text-sm leading-relaxed text-[var(--fg-secondary)]">
+                {project.simulation.results.map(result => <li className="py-3" key={result}>{result}</li>)}
+              </ul>
+              <a href={project.repoUrl + "/" + project.simulation.evidence} target="_blank" rel="noopener noreferrer"
+                className="mt-4 inline-flex items-center gap-2 text-sm text-[var(--accent)] hover:underline">
+                View simulation data <ExternalLink size={15}/>
+              </a>
+            </FadeUp>
+            <figure>
+              <a href={project.simulation.figure} target="_blank" rel="noopener noreferrer" className="block">
+                <Image src={project.simulation.figure} width={1600} height={900} sizes="(min-width:1024px) 45vw, 100vw"
+                  alt={project.simulation.caption} className="h-auto w-full rounded-xl border border-white/10"/>
+                <span className="mt-3 inline-flex items-center gap-2 text-xs text-[var(--accent)]">Open full-size plot <ExternalLink size={13}/></span>
+              </a>
+              <figcaption className="mt-2 text-sm leading-relaxed text-[var(--fg-secondary)]">{project.simulation.caption}</figcaption>
+            </figure>
+          </section>
+        )}
+
         <section id="simulation" className="py-20 md:py-28 border-b border-[var(--border-subtle)]">
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>

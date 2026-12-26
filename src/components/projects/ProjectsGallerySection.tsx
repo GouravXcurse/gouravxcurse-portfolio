@@ -47,7 +47,8 @@ function ProjectCard({
         className="block"
       >
         <InteractiveMediaFrame
-          src={project.coverImage}
+          src={project.simulation?.thumbnail ?? project.coverImage}
+          imageClassName={project.simulation ? "object-contain p-[12%]" : undefined}
           alt={project.title}
           aspectClass="aspect-[16/10]"
           sizes="(min-width: 1024px) 58vw, 100vw"
@@ -59,7 +60,7 @@ function ProjectCard({
             <div className="flex h-full flex-col justify-between p-5">
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-full border border-white/20 bg-black/50 px-3 py-1 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-white/90 backdrop-blur-md">
-                  {project.index} · {project.category}
+                  {project.index} · {project.simulation ? "Simulation-based" : project.category}
                 </span>
               </div>
               <div className="flex items-end justify-end">
@@ -90,7 +91,7 @@ function ProjectCard({
         </p>
 
         <p className="mt-5 text-xs text-[var(--fg-muted)]">
-          {project.tags.slice(0, 3).join(" · ")}
+          {(project.simulation ? project.tags : project.tags.slice(0, 3)).join(" · ")}
         </p>
 
         <div className="mt-8">
@@ -211,7 +212,8 @@ function CorridorPanel({
         className="group block"
       >
         <InteractiveMediaFrame
-          src={project.coverImage}
+          src={project.simulation?.thumbnail ?? project.coverImage}
+          imageClassName={project.simulation ? "object-contain p-[12%]" : undefined}
           alt={project.title}
           aspectClass="aspect-[16/9]"
           sizes="(min-width: 1024px) 80vw, 100vw"
@@ -222,7 +224,7 @@ function CorridorPanel({
             <div className="flex h-full items-end justify-between gap-4 p-6 md:p-10">
               <div>
                 <p className="font-mono-tech text-[10px] text-[#B8B9BC]">
-                  {project.index} · {project.category}
+                  {project.index} · {project.simulation ? "Simulation-based" : project.category}
                 </p>
                 <h3 className="mt-2 font-display text-2xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.035em] text-[#F4F2ED]">
                   {project.title}
@@ -310,7 +312,7 @@ function IndexGallery() {
           className="pointer-events-none fixed top-0 left-0 z-40 hidden lg:block w-[370px] aspect-[16/10] overflow-hidden rounded-xl border border-white/25 bg-[#111] shadow-[0_28px_70px_-18px_rgba(0,0,0,0.8)] will-change-transform"
         >
           <Image
-            src={hovered.coverImage}
+            src={hovered.simulation?.thumbnail ?? hovered.coverImage}
             alt=""
             fill
             sizes="370px"

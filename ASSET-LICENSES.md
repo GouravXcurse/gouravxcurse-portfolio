@@ -1,6 +1,12 @@
 # Asset & Licensing Documentation
 
-All visual, 3D, shader, and audio assets in this portfolio are original or procedurally generated within this repository. No proprietary templates, paid source code, or unlicensed remote images are bundled.
+## Simulation figures
+
+The project previews and results in `public/images/studies` come from the following MIT-licensed projects. See [the included notices](public/images/studies/LICENSES.txt).
+
+- [RV32I Processor](https://github.com/GouravXcurse/RV32I-Processor) — hazard waveform. Upstream reference material © 2025 EE-VLSI.
+- [ESP32 Greenhouse](https://github.com/GouravXcurse/ESP32-Greenhouse) — Wokwi screenshot and irrigation plot. Original project © 2025 Nima Taraghi.
+- [OFDM Simulator](https://github.com/GouravXcurse/OFDM-Simulator) — bit error rate plot. Original project © 2026 Sohan.
 
 ## Procedural & Original Assets (MIT / Repository Owned)
 

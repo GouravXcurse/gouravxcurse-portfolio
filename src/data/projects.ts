@@ -18,6 +18,13 @@ export interface ProjectComponentItem {
 
 export interface ProjectData {
   demoTitle?: string;
+  simulation?: {
+    thumbnail: string;
+    figure: string;
+    caption: string;
+    results: string[];
+    evidence: string;
+  };
   index: string;
   slug: ProjectSlug;
   title: string;
