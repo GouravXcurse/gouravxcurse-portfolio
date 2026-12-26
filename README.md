@@ -1,54 +1,74 @@
-# Gourav Koshti — Interactive 3D Engineering Portfolio (v4.0)
+# Gourav Koshti · Embedded Systems & Robotics
 
-A production-ready, responsive 3D engineering portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Three.js / React Three Fiber**, **Motion**, **Lenis**, and **Canvas 2D**.
+**[Visit the portfolio](https://gouravxcurse-portfolio.vercel.app/)** · [Open the virtual lab](https://gouravxcurse-portfolio.vercel.app/lab) · [Run locally](#run-locally)
 
-## Key Features
+I build ESP32 projects and use interactive 3D models to explain how they work. This repository contains the portfolio website, its hardware visualizations, and the tools I use to render the opening sequence.
 
-- **Opening animation** tracks across a circuit board and into the interactive GK processor. Skip with Escape, scroll, or the skip button. Replay from the home screen. The poster covers the first paint, including refreshes and links to home sections. Reduced motion, performance mode and browser history restoration bypass autoplay.
-- **Processor inspection** lets visitors drag, rotate, and separate the heat spreader, die, and package substrate on WebGL devices. A static illustration and layer descriptions remain available without WebGL.
-- **Animated project covers** show rotor trails, the OLED face, solar power flow, and home lighting. Each project includes a shortcut to the interactive model.
-- **Interactive hardware gallery** with an animated robotic hand, processor, quadcopter and desktop robot. The graphics react to pointer movement and scrolling.
-- **Canvas background** with live waveforms, particles, four color palettes and reduced-motion controls.
-- **Navigation** with section tracking, scroll progress and a mobile menu.
-  - **Restored Project Image Animations** (`ProjectsGallerySection.tsx`) — scroll-driven depth parallax, pointer-reactive 3D perspective tilt, diagonal sheen sweep & smooth hover scale
-  - **Recruiter & Hiring Manager Snapshot** (`RecruiterSnapshot.tsx`) — truthful at-a-glance brief with **Save PDF Brief** for a printable summary of contacts, skills and projects
-  - **Global `Ctrl+K` Command Palette** (`CommandPalette.tsx`) — instant keyboard jump across sections, 3D demos, skills, themes, and sound
-  - **`G`-Key CAD Grid Inspector** (`BlueprintOverlay.tsx`) — toggles a 12-column architectural grid overlay
-  - **Pure-Code Live `SkillCoreVisualizer`** (`SkillCoreVisualizer.tsx`) — real-time firmware pipeline, ESP32 pin/bus matrix, dual-channel oscilloscope probe, SCL/SDA/UART timing analyzer, 3D-projected vector lattice, instant **Filter skills** search bar, and expandable **3D Motherboard**
-  - **Contact** links to GitHub and Instagram. Production does not accept contact submissions.
-  - **3D Model Zoom Controls on All 8 Viewports** (`CameraZoomRig.tsx`) — glassy `−` / `Reset` / `+` buttons plus a per-scene `Scroll` / `Wheel` lock toggle so scrolling never hijacks your mouse wheel until unlocked
-- **4 Dedicated Interactive 3D Project Case Studies**:
-  - `/projects/esp32-drone` — Conceptual quadcopter simulation
-  - `/projects/kiro` — Kiro AI Desktop Robot (ESP32-C3 Mini, 8 live OLED expressions)
-  - `/projects/smart-solar-monitor` — Dual-INA219 solar monitoring rig (DEMO DATA)
-  - `/projects/ai-home-automation` — ESP32-S3 smart home cutaway simulation
-- **Virtual Engineering Lab (`/lab`)** — clickable 3D bench hardware, lighting presets, live oscilloscope waveforms & safe local command terminal.
+<p>
+  <a href="https://gouravxcurse-portfolio.vercel.app/projects/esp32-drone"><img src="public/images/project-drone.jpg" width="24%" alt="Explore the ESP32 quadcopter"></a>
+  <a href="https://gouravxcurse-portfolio.vercel.app/projects/kiro"><img src="public/images/project-kiro.jpg" width="24%" alt="Meet Kiro, the desktop robot"></a>
+  <a href="https://gouravxcurse-portfolio.vercel.app/projects/smart-solar-monitor"><img src="public/images/project-solar.jpg" width="24%" alt="Explore the solar power monitor"></a>
+  <a href="https://gouravxcurse-portfolio.vercel.app/projects/ai-home-automation"><img src="public/images/project-home.jpg" width="24%" alt="Explore the connected home"></a>
+</p>
 
-## Personal Information to Configure (Centralized under `src/data/`)
+## Hardware projects
 
-The GitHub and Instagram links are configured. Optional profile fields can be updated in these files.
-- `src/data/profile.ts`: `location`, `college`, `graduationYear`, `resumeUrl`, `portraitUrl`
-- `src/data/social.ts`: `github`, `linkedin`, `instagram` URLs
-- `src/data/projects.ts`: confirmed BOM specs, `repoUrl`, `docsUrl`
-- `src/data/certificates.ts`: authentic credentials (section hides automatically while empty)
+| Project | Engineering focus |
+| --- | --- |
+| [ESP32 Drone](https://gouravxcurse-portfolio.vercel.app/projects/esp32-drone) | How motion sensing, motor control, and telemetry fit together in a quadcopter. |
+| [Kiro Desktop Robot](https://gouravxcurse-portfolio.vercel.app/projects/kiro) | How an ESP32-C3 Mini pairs touch and motion inputs with animated OLED eyes. |
+| [Smart Solar Power Monitor](https://gouravxcurse-portfolio.vercel.app/projects/smart-solar-monitor) | How two INA219 sensors feed a local display and a web dashboard. The online demo uses simulated readings. |
+| [Voice Assistant & Home Automation](https://gouravxcurse-portfolio.vercel.app/projects/ai-home-automation) | An ESP32-S3 concept for controlling appliances with voice commands, online and offline. |
 
-## Scripts
+## Inside the portfolio
+
+- **Processor inspection** — Rotate the processor and separate the heat spreader, die, and substrate. A static illustration and layer descriptions are available without WebGL.
+- **Virtual lab** — Select equipment on the workbench, change the lighting, and watch simulated oscilloscope traces.
+- **Opening sequence** — A pre-rendered camera move across a circuit board leads into the interactive processor. Press Escape to skip or replay it from the home page.
+
+The site uses Next.js 16, React 19, TypeScript, and Tailwind CSS 4. Three.js and React Three Fiber render the hardware models. Motion and Lenis handle interface transitions and scrolling.
+
+## Run locally
+
+Use Node.js 20.9 or newer and npm. The portfolio runs without API keys.
 
 ```bash
-npm install
-npm run dev       # Local dev server (Turbopack)
-npm run lint      # ESLint check
-npm run typecheck # TypeScript check
-npm run build     # Production build
-npm run start     # Serve production build
+git clone https://github.com/GouravXcurse/gouravxcurse-portfolio.git
+cd gouravxcurse-portfolio
+npm ci
+npm run dev
 ```
 
-## Rendering the opening
-
-The site ships with desktop and mobile MP4 files and a WebP poster in `public/motion`. Normal builds do not run the renderer. To edit the camera or hardware, see `scripts/board.mjs` and `src/components/three/processor.ts`. Rendering requires the Playwright package, Google Chrome, and FFmpeg with H.264 and WebP encoders available locally.
+Open [localhost:3000](http://localhost:3000). To check the code and preview a production build, run the following commands after stopping the development server.
 
 ```bash
-node scripts/render-opening.mjs --preview  # Six stills in opening-preview/
-node scripts/render-opening.mjs            # Rebuild both videos and the poster
+npm run lint
+npm run typecheck
+npm run build
+npm start
 ```
 
+## Repository guide
+
+| Path | Contents |
+| --- | --- |
+| [src/app](src/app) | Home page, project routes, and virtual lab |
+| [src/data](src/data) | Profile, social links, and project specifications |
+| [src/components/three](src/components/three) | 3D hardware geometry and scene components |
+| [public/motion](public/motion) | Desktop and mobile opening videos and the first-frame poster |
+
+<details>
+<summary>Rebuild the opening sequence</summary>
+
+The videos and poster are checked in, so a normal build skips rendering. To change the camera or board layout, start with [board.mjs](scripts/board.mjs). The renderer requires Playwright, Google Chrome, and FFmpeg with H.264 and WebP encoding support.
+
+```bash
+node scripts/render-opening.mjs --preview  # Render six stills for review
+node scripts/render-opening.mjs            # Regenerate both videos and the poster
+```
+
+</details>
+
+---
+
+[GitHub](https://github.com/GouravXcurse) · [Instagram](https://www.instagram.com/btwgouravv/) · [Asset credits](ASSET-LICENSES.md)
