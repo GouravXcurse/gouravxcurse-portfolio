@@ -19,7 +19,7 @@ export interface ProjectComponentItem {
 export interface ProjectData {
   demoTitle?: string;
   simulation?: {
-    thumbnail: string;
+    circuit?: string;
     figure: string;
     caption: string;
     results: string[];
@@ -61,7 +61,7 @@ export interface ProjectData {
  */
 const models: ProjectData[] = [
   {
-    index: "05",
+    index: "01",
     slug: "esp32-drone",
     title: "ESP32 Drone",
     shortTitle: "ESP32 Drone",
@@ -349,7 +349,7 @@ const models: ProjectData[] = [
     ],
   },
   {
-    index: "07",
+    index: "04",
     slug: "ai-home-automation",
     title: "AI Voice Assistant & Home Automation",
     shortTitle: "AI Smart Home",
@@ -444,8 +444,8 @@ const models: ProjectData[] = [
 ];
 
 const [drone, kiro, solar, home] = models;
-export const featuredProjects = [processor, kiro, wireless, greenhouse];
-export const moreProjects = [drone, solar, home];
+export const featuredProjects = [drone, kiro, processor, home];
+export const moreProjects = [wireless, solar, greenhouse];
 export const projects = [...featuredProjects, ...moreProjects];
 
 export const projectCategories = [

@@ -5,22 +5,22 @@
 I explore digital design, wireless communication and embedded systems through interactive models and simulation data. This repository contains the portfolio website and the tools used to render its opening sequence.
 
 <p>
-  <a href="https://gouravxcurse-portfolio.vercel.app/projects/rv32i-processor"><img src="public/images/studies/hazard_waveform.png" width="24%" alt="RV32I hazard waveform"></a>
+  <a href="https://gouravxcurse-portfolio.vercel.app/projects/esp32-drone"><img src="public/images/project-drone.jpg" width="24%" alt="ESP32 drone"></a>
   <a href="https://gouravxcurse-portfolio.vercel.app/projects/kiro"><img src="public/images/project-kiro.jpg" width="24%" alt="Kiro robot"></a>
-  <a href="https://gouravxcurse-portfolio.vercel.app/projects/ofdm-simulator"><img src="public/images/studies/ber_curve.png" width="24%" alt="QPSK error rates"></a>
-  <a href="https://gouravxcurse-portfolio.vercel.app/projects/esp32-greenhouse"><img src="public/images/studies/Wokwi.png" width="24%" alt="ESP32 greenhouse"></a>
+  <a href="https://gouravxcurse-portfolio.vercel.app/projects/rv32i-processor"><img src="public/images/rv32i.webp" width="24%" alt="RV32I processor"></a>
+  <a href="https://gouravxcurse-portfolio.vercel.app/projects/ai-home-automation"><img src="public/images/project-home.jpg" width="24%" alt="AI home automation"></a>
 </p>
 
 ## Featured projects
 
 | Project | Explore |
 | --- | --- |
-| [32-bit RISC-V Processor](https://gouravxcurse-portfolio.vercel.app/projects/rv32i-processor) | Step through a forwarding chain in a five-stage RISC-V pipeline. |
+| [ESP32 Drone](https://gouravxcurse-portfolio.vercel.app/projects/esp32-drone) | Explore the quadcopter and its simulated flight controls. |
 | [Kiro Desktop Robot](https://gouravxcurse-portfolio.vercel.app/projects/kiro) | Inspect an ESP32-C3 companion with animated OLED eyes. |
-| [OFDM Communication Simulator](https://gouravxcurse-portfolio.vercel.app/projects/ofdm-simulator) | Compare bit error rates under Gaussian noise and Rayleigh fading. |
-| [ESP32 Smart Greenhouse](https://gouravxcurse-portfolio.vercel.app/projects/esp32-greenhouse) | Replay a simulated watering cycle and a low-water lockout. |
+| [32-bit RISC-V Processor](https://gouravxcurse-portfolio.vercel.app/projects/rv32i-processor) | Step through a forwarding chain in a five-stage RISC-V pipeline. |
+| [AI Voice Assistant & Home Automation](https://gouravxcurse-portfolio.vercel.app/projects/ai-home-automation) | Try voice commands in a virtual connected home. |
 
-**[More Projects](https://gouravxcurse-portfolio.vercel.app/projects)** · ESP32 Drone · Smart Solar Power Monitor · Voice Assistant & Home Automation
+**[More Projects](https://gouravxcurse-portfolio.vercel.app/projects)** · OFDM Communication Simulator · Smart Solar Power Monitor · ESP32 Smart Greenhouse
 
 **Simulation repositories** · [RV32I Processor](https://github.com/GouravXcurse/RV32I-Processor) · [OFDM Simulator](https://github.com/GouravXcurse/OFDM-Simulator) · [ESP32 Greenhouse](https://github.com/GouravXcurse/ESP32-Greenhouse)
 

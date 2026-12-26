@@ -47,8 +47,8 @@ function ProjectCard({
         className="block"
       >
         <InteractiveMediaFrame
-          src={project.simulation?.thumbnail ?? project.coverImage}
-          imageClassName={project.simulation ? "object-contain p-[12%]" : undefined}
+          hardwareMotion
+          src={project.coverImage}
           alt={project.title}
           aspectClass="aspect-[16/10]"
           sizes="(min-width: 1024px) 58vw, 100vw"
@@ -212,8 +212,8 @@ function CorridorPanel({
         className="group block"
       >
         <InteractiveMediaFrame
-          src={project.simulation?.thumbnail ?? project.coverImage}
-          imageClassName={project.simulation ? "object-contain p-[12%]" : undefined}
+          hardwareMotion
+          src={project.coverImage}
           alt={project.title}
           aspectClass="aspect-[16/9]"
           sizes="(min-width: 1024px) 80vw, 100vw"
@@ -312,7 +312,7 @@ function IndexGallery() {
           className="pointer-events-none fixed top-0 left-0 z-40 hidden lg:block w-[370px] aspect-[16/10] overflow-hidden rounded-xl border border-white/25 bg-[#111] shadow-[0_28px_70px_-18px_rgba(0,0,0,0.8)] will-change-transform"
         >
           <Image
-            src={hovered.simulation?.thumbnail ?? hovered.coverImage}
+            src={hovered.coverImage}
             alt=""
             fill
             sizes="370px"

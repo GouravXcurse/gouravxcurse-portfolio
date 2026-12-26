@@ -28,6 +28,7 @@ interface InteractiveMediaFrameProps {
   scrollYProgress?: MotionValue<number>;
   className?: string;
   imageClassName?: string;
+  hardwareMotion?: boolean;
   /** Optional floating HUD overlay lifted in 3D depth */
   overlay?: React.ReactNode;
   accent?: string;
@@ -50,6 +51,7 @@ export function InteractiveMediaFrame({
   scrollYProgress,
   className,
   imageClassName,
+  hardwareMotion,
   overlay,
   accent,
 }: InteractiveMediaFrameProps) {
@@ -174,7 +176,7 @@ export function InteractiveMediaFrame({
               className={cn("object-cover select-none", imageClassName)}
               draggable={false}
             />
-            {src.startsWith("/images/project-") && <HardwareMotion src={src} />}
+            {hardwareMotion && <HardwareMotion src={src} />}
           </motion.div>
         </motion.div>
 

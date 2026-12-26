@@ -64,6 +64,56 @@ function Home(){
   </>;
 }
 
+// Trace the same board geometry as the 800 × 450 processor illustration.
+function DataBus(){
+  return <g fill="none" stroke="#deff86" strokeLinecap="round">
+    {[0,90,180,270].map(angle => <g key={angle} transform={`rotate(${angle} 200 112.5)`}>
+      {[-10,-5,0,5,10].map((lane,i) => {
+        const x = 217.5 + Math.abs(lane)*3.5;
+        const y = 112.5 + lane*4.5;
+        return <path key={lane} className="bus-pulse" pathLength="100"
+          style={{animationDelay: -(i*.61+angle/120)+"s"}}
+          d={`M${280-Math.abs(lane)*4.5} ${y} H${x} l27.5 ${lane} h100`}/>;
+      })}
+    </g>)}
+  </g>;
+}
+
+function RadioWave(){
+  return <g fill="none" strokeLinejoin="round">
+    {[5,19,33,47].map(row => {
+      const points = Array.from({length:281}, (_,i) => {
+        const x = i*880/280-40;
+        let y = 357-row*2.6;
+        for(let carrier=0;carrier<7;carrier++){
+          const d = (x-288-carrier*53+row*1.7)/15;
+          y -= (85+60*Math.sin(carrier*.92+row*.06))*(d ? Math.sin(d)/d : 1)**2;
+        }
+        return (x/2).toFixed(1)+","+(y/2).toFixed(1);
+      });
+      return <polyline key={row} points={points.join(" ")} stroke="#adfbff" pathLength="100"
+        className="radio-sweep" style={{animationDelay:-row*.17+"s"}}/>;
+    })}
+  </g>;
+}
+
+function GreenhouseScan(){
+  return <g stroke="#95ffd1" fill="none">
+    <g className="canopy-scan">
+      <path d="M167.25 29.59 118.8 23.74 70.35 78.89 70.35 130.89 167.25 81.59Z"
+        fill="#61ffd0" fillOpacity=".13" strokeWidth=".85"/>
+      <path d="M70.35 104.89 167.25 55.59" strokeDasharray="2 2"/>
+    </g>
+    {[[133,90],[217,137],[261,98]].map(([x,y],i) =>
+      <g key={x} transform={`translate(${x} ${y})`}>
+        <path d="M0 0v-25l8-8h11" strokeWidth=".6" opacity=".7"/>
+        <circle cx="19" cy="-33" r="1.7" fill="#e3ffab"/>
+        <circle r="4" className="sensor-ring" style={{animationDelay:-i*.84+"s"}}/>
+      </g>
+    )}
+  </g>;
+}
+
 export function HardwareMotion({src}:{src:string}){
   const ref=useRef<SVGSVGElement>(null);
   const id=useId();
@@ -74,6 +124,9 @@ export function HardwareMotion({src}:{src:string}){
   return <svg ref={ref} aria-hidden="true" className="hardware-motion"
     viewBox={wide?"0 0 450 253.125":"0 0 400 225"} preserveAspectRatio="xMidYMid slice">
     {visible&&!reduced&&!performance&&<>
+      {src.includes("rv32i")&&<DataBus/>}
+      {src.includes("ofdm")&&<RadioWave/>}
+      {src.includes("greenhouse")&&<GreenhouseScan/>}
       {src.includes("drone")&&<Drone/>}
       {src.includes("kiro")&&<Display/>}
       {src.includes("solar")&&<Solar id={id}/>}

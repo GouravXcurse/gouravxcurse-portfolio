@@ -7,13 +7,12 @@ const base = {
 };
 
 export const processor: ProjectData = {
-  ...base, index: "01", slug: "rv32i-processor", route: "/projects/rv32i-processor",
+  ...base, index: "03", slug: "rv32i-processor", route: "/projects/rv32i-processor",
   title: "32-bit RISC-V Processor", shortTitle: "RV32I Processor", category: "Digital Design",
   tags: ["Verilog", "RTL", "Verilator", "Yosys", "Icarus Verilog"], accent: "#b6fb48", coverImage: "/images/rv32i.webp",
   status: "Simulation-based · RV32I RTL",
   repoUrl: "https://github.com/GouravXcurse/RV32I-Processor",
   simulation: {
-    thumbnail: "/images/studies/hazard_waveform.png",
     figure: "/images/studies/hazard_waveform.png",
     caption: "Icarus Verilog waveform from the pipeline hazard test. The traces show stalls, flushes and forwarded operands.",
     results: [
@@ -38,13 +37,12 @@ export const processor: ProjectData = {
 };
 
 export const wireless: ProjectData = {
-  ...base, index: "03", slug: "ofdm-simulator", route: "/projects/ofdm-simulator",
+  ...base, index: "05", slug: "ofdm-simulator", route: "/projects/ofdm-simulator",
   title: "OFDM Communication Simulator", shortTitle: "OFDM Simulator", category: "Wireless DSP",
   tags: ["Python", "DSP", "NumPy", "SciPy", "Streamlit"], accent: "#68cffa", coverImage: "/images/ofdm.webp",
   status: "Simulation-based · Baseband DSP",
   repoUrl: "https://github.com/GouravXcurse/OFDM-Simulator",
   simulation: {
-    thumbnail: "/images/studies/ber_curve.png",
     figure: "/images/studies/ber_curve.png",
     caption: "QPSK bit error rate versus signal-to-noise ratio. The plot compares Monte Carlo samples with theoretical curves.",
     results: [
@@ -69,13 +67,13 @@ export const wireless: ProjectData = {
 };
 
 export const greenhouse: ProjectData = {
-  ...base, index: "04", slug: "esp32-greenhouse", route: "/projects/esp32-greenhouse",
+  ...base, index: "07", slug: "esp32-greenhouse", route: "/projects/esp32-greenhouse",
   title: "ESP32 Smart Greenhouse", shortTitle: "Smart Greenhouse", category: "Embedded IoT",
   tags: ["Embedded C++", "FreeRTOS", "MQTT", "Wokwi", "Node-RED"], accent: "#83ecae", coverImage: "/images/greenhouse.webp",
   status: "Simulation-based · ESP32 control",
   repoUrl: "https://github.com/GouravXcurse/ESP32-Greenhouse",
   simulation: {
-    thumbnail: "/images/studies/Wokwi.png",
+    circuit: "/images/studies/Wokwi.png",
     figure: "/images/studies/sim_soil_water_pump.png",
     caption: "Simulated soil moisture, reservoir level and pump activity over 180 seconds. The red interval marks the low-water lockout.",
     results: [

@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { MoreProjectsGrid } from "@/components/projects/ProjectsGallerySection";
 import { Footer } from "@/components/footer/Footer";
 
-export const metadata = { title: "More Projects", description: "Explore the ESP32 drone, solar power monitor and home automation models." };
+export const metadata = { title: "More Projects", description: "Explore the OFDM simulator, solar power monitor and ESP32 smart greenhouse." };
 
 export default function MoreProjects() {
   return <>

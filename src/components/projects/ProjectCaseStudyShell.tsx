@@ -162,6 +162,12 @@ export function ProjectCaseStudyShell({
                   alt={project.simulation.caption} className="h-auto w-full rounded-xl border border-white/10"/>
                 <span className="mt-3 inline-flex items-center gap-2 text-xs text-[var(--accent)]">Open full-size plot <ExternalLink size={13}/></span>
               </a>
+              {project.simulation.circuit && (
+                <a href={project.simulation.circuit} target="_blank" rel="noopener noreferrer"
+                  className="ml-4 inline-flex items-center gap-2 text-xs text-[var(--accent)] hover:underline">
+                  View Wokwi circuit <ExternalLink size={13}/>
+                </a>
+              )}
               <figcaption className="mt-2 text-sm leading-relaxed text-[var(--fg-secondary)]">{project.simulation.caption}</figcaption>
             </figure>
           </section>

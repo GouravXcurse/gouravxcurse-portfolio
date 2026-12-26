@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 import { MotionConfig } from "motion/react";
 import Lenis from "lenis";
@@ -43,8 +43,15 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     soundEngine.setConfig(soundEnabled, soundVolume);
   }, [soundEnabled, soundVolume]);
 
+  // End the previous page's wheel animation before it can move the new route.
+  useLayoutEffect(() => {
+    if (pathname === "/projects" && !window.location.hash) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [pathname]);
+
   // Lenis smooth scrolling (disabled in performance / reduced-motion modes)
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (reducedMotion || qualityMode === "performance") return;
 
     const lenis = new Lenis({
@@ -64,7 +71,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, [reducedMotion, qualityMode]);
+  }, [reducedMotion, qualityMode, pathname]);
 
   // Observe active section for floating nav highlight
   useEffect(() => {
