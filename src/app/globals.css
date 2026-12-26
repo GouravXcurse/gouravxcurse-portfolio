@@ -1,0 +1,790 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-bg: var(--bg);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-fg: var(--fg);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+}
+
+/* ============================================================
+   FLAGSHIP DEFAULT THEME: CYBER HORIZON 3D
+   ============================================================ */
+
+:root,
+[data-theme="cyber-horizon"] {
+  --bg: #050712;
+  --bg-secondary: #0b1224;
+  --surface: rgba(10, 16, 36, 0.74);
+  --surface-elevated: rgba(17, 26, 54, 0.88);
+  --fg: #f4f7ff;
+  --fg-secondary: #cdd8f5;
+  --fg-muted: #93a6d4;
+  --accent: #5fa8ff;
+  --accent-fg: #040d1e;
+  --accent-soft: rgba(95, 168, 255, 0.16);
+  --border-subtle: rgba(190, 214, 255, 0.14);
+  --border-strong: rgba(95, 168, 255, 0.36);
+  --glass-bg: rgba(7, 12, 28, 0.68);
+  --grid-line: rgba(95, 168, 255, 0.055);
+  --shader-a: #050712;
+  --shader-b: #142246;
+  --shader-accent: #5fa8ff;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   QUANTUM VORTEX
+   ============================================================ */
+
+[data-theme="quantum-vortex"] {
+  --bg: #05070d;
+  --bg-secondary: #0b1020;
+  --surface: rgba(11, 16, 32, 0.74);
+  --surface-elevated: rgba(18, 25, 48, 0.88);
+  --fg: #f4f7fb;
+  --fg-secondary: #cad4e8;
+  --fg-muted: #93a4c2;
+  --accent: #22d3ee;
+  --accent-fg: #03151a;
+  --accent-soft: rgba(34, 211, 238, 0.14);
+  --border-subtle: rgba(200, 224, 255, 0.12);
+  --border-strong: rgba(34, 211, 238, 0.32);
+  --glass-bg: rgba(7, 11, 24, 0.70);
+  --grid-line: rgba(34, 211, 238, 0.05);
+  --shader-a: #05070d;
+  --shader-b: #1e1b4b;
+  --shader-accent: #22d3ee;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   ANIME STORY WORLDS: TORII SUNSET & GHIBLI MEADOW
+   ============================================================ */
+
+[data-theme="torii-sunset"] {
+  --bg: #14080e;
+  --bg-secondary: #220e16;
+  --surface: rgba(30, 12, 20, 0.78);
+  --surface-elevated: rgba(44, 18, 28, 0.88);
+  --fg: #fcf4ef;
+  --fg-secondary: #e8d2c8;
+  --fg-muted: #c2a096;
+  --accent: #ff7a59;
+  --accent-fg: #1d0704;
+  --accent-soft: rgba(255, 122, 89, 0.16);
+  --border-subtle: rgba(255, 205, 185, 0.14);
+  --border-strong: rgba(255, 122, 89, 0.36);
+  --glass-bg: rgba(20, 8, 14, 0.74);
+  --grid-line: rgba(255, 122, 89, 0.05);
+  --shader-a: #14080e;
+  --shader-b: #5b1a22;
+  --shader-accent: #ff7a59;
+  color-scheme: dark;
+}
+
+[data-theme="ghibli-meadow"] {
+  --bg: #061412;
+  --bg-secondary: #0c221e;
+  --surface: rgba(11, 28, 25, 0.78);
+  --surface-elevated: rgba(17, 42, 37, 0.88);
+  --fg: #f7f5ec;
+  --fg-secondary: #d5e2d5;
+  --fg-muted: #a1b8a4;
+  --accent: #c8f169;
+  --accent-fg: #0c1a04;
+  --accent-soft: rgba(200, 241, 105, 0.15);
+  --border-subtle: rgba(215, 240, 210, 0.14);
+  --border-strong: rgba(200, 241, 105, 0.34);
+  --glass-bg: rgba(6, 20, 18, 0.74);
+  --grid-line: rgba(200, 241, 105, 0.05);
+  --shader-a: #061412;
+  --shader-b: #143833;
+  --shader-accent: #c8f169;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   21st OBSIDIAN 3D
+   ============================================================ */
+
+[data-theme="studio-3d"] {
+  --bg: #06060a;
+  --bg-secondary: #0c0e16;
+  --surface: rgba(14, 17, 26, 0.72);
+  --surface-elevated: rgba(22, 26, 40, 0.86);
+  --fg: #f5f6fa;
+  --fg-secondary: #c9cedb;
+  --fg-muted: #939bb0;
+  --accent: #7c9bff;
+  --accent-fg: #050918;
+  --accent-soft: rgba(124, 155, 255, 0.14);
+  --border-subtle: rgba(245, 246, 250, 0.11);
+  --border-strong: rgba(245, 246, 250, 0.24);
+  --glass-bg: rgba(8, 10, 18, 0.68);
+  --grid-line: rgba(124, 155, 255, 0.045);
+  --shader-a: #06060a;
+  --shader-b: #161a2a;
+  --shader-accent: #7c9bff;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   ANIME THEMES (High-contrast color-matched tokens)
+   ============================================================ */
+
+[data-theme="shinkai"] {
+  --bg: #080a1a;
+  --bg-secondary: #10132a;
+  --surface: rgba(16, 18, 42, 0.78);
+  --surface-elevated: rgba(26, 28, 58, 0.88);
+  --fg: #f8f5f2;
+  --fg-secondary: #dce0f0;
+  --fg-muted: #b3b9d4;
+  --accent: #ff94a8;
+  --accent-fg: #180814;
+  --accent-soft: rgba(255, 148, 168, 0.16);
+  --border-subtle: rgba(248, 245, 242, 0.14);
+  --border-strong: rgba(248, 245, 242, 0.30);
+  --glass-bg: rgba(10, 12, 30, 0.70);
+  --grid-line: rgba(200, 210, 255, 0.05);
+  --shader-a: #080a1a;
+  --shader-b: #311d42;
+  --shader-accent: #ff94a8;
+  color-scheme: dark;
+}
+
+[data-theme="spirit-lantern"] {
+  --bg: #090814;
+  --bg-secondary: #141021;
+  --surface: rgba(20, 14, 28, 0.80);
+  --surface-elevated: rgba(32, 22, 42, 0.90);
+  --fg: #faf5ec;
+  --fg-secondary: #e8ded0;
+  --fg-muted: #c8b8a4;
+  --accent: #ffb454;
+  --accent-fg: #1d1004;
+  --accent-soft: rgba(255, 180, 84, 0.16);
+  --border-subtle: rgba(255, 220, 175, 0.14);
+  --border-strong: rgba(255, 180, 84, 0.38);
+  --glass-bg: rgba(9, 8, 20, 0.76);
+  --grid-line: rgba(255, 180, 84, 0.05);
+  --shader-a: #090814;
+  --shader-b: #2e1824;
+  --shader-accent: #ffb454;
+  color-scheme: dark;
+}
+
+[data-theme="neo-tokyo"] {
+  --bg: #070a18;
+  --bg-secondary: #0d1429;
+  --surface: rgba(12, 18, 38, 0.80);
+  --surface-elevated: rgba(18, 28, 54, 0.90);
+  --fg: #f0f6fc;
+  --fg-secondary: #cde0f5;
+  --fg-muted: #98b4d4;
+  --accent: #38bdf8;
+  --accent-fg: #041321;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --border-subtle: rgba(160, 215, 255, 0.14);
+  --border-strong: rgba(56, 189, 248, 0.34);
+  --glass-bg: rgba(7, 10, 24, 0.76);
+  --grid-line: rgba(56, 189, 248, 0.06);
+  --shader-a: #070a18;
+  --shader-b: #1c163a;
+  --shader-accent: #38bdf8;
+  color-scheme: dark;
+}
+
+[data-theme="crimson-moon"] {
+  --bg: #12060a;
+  --bg-secondary: #1e0a10;
+  --surface: rgba(30, 10, 16, 0.80);
+  --surface-elevated: rgba(44, 15, 22, 0.90);
+  --fg: #faf2f2;
+  --fg-secondary: #e5cfd2;
+  --fg-muted: #c29da3;
+  --accent: #ff5d5d;
+  --accent-fg: #1d0507;
+  --accent-soft: rgba(255, 93, 93, 0.16);
+  --border-subtle: rgba(255, 195, 195, 0.14);
+  --border-strong: rgba(255, 93, 93, 0.35);
+  --glass-bg: rgba(18, 6, 10, 0.76);
+  --grid-line: rgba(255, 93, 93, 0.05);
+  --shader-a: #12060a;
+  --shader-b: #3b0d14;
+  --shader-accent: #ff5d5d;
+  color-scheme: dark;
+}
+
+[data-theme="mecha-sky"] {
+  --bg: #08152b;
+  --bg-secondary: #0d2142;
+  --surface: rgba(11, 28, 56, 0.78);
+  --surface-elevated: rgba(18, 42, 82, 0.88);
+  --fg: #f4f8ff;
+  --fg-secondary: #d2e2fa;
+  --fg-muted: #a0bae0;
+  --accent: #60a5fa;
+  --accent-fg: #041226;
+  --accent-soft: rgba(96, 165, 250, 0.18);
+  --border-subtle: rgba(210, 230, 255, 0.16);
+  --border-strong: rgba(96, 165, 250, 0.38);
+  --glass-bg: rgba(8, 21, 43, 0.72);
+  --grid-line: rgba(96, 165, 250, 0.07);
+  --shader-a: #08152b;
+  --shader-b: #1b437a;
+  --shader-accent: #60a5fa;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   OBSIDIAN MONOCHROME (#090909 / #F4F2ED / #4878FF)
+   ============================================================ */
+
+[data-theme="carbon"] {
+  --bg: #090909;
+  --bg-secondary: #111111;
+  --surface: #171717;
+  --surface-elevated: #1f1f1f;
+  --fg: #f4f2ed;
+  --fg-secondary: #b8b9bc;
+  --fg-muted: #808080;
+  --accent: #4878ff;
+  --accent-fg: #f4f2ed;
+  --accent-soft: rgba(72, 120, 255, 0.12);
+  --border-subtle: rgba(244, 242, 237, 0.09);
+  --border-strong: rgba(244, 242, 237, 0.22);
+  --glass-bg: rgba(9, 9, 9, 0.72);
+  --grid-line: rgba(244, 242, 237, 0.04);
+  --shader-a: #090909;
+  --shader-b: #1c1d20;
+  --shader-accent: #4878ff;
+  color-scheme: dark;
+}
+
+[data-theme="apple-white"] {
+  --bg: #f4f2ed;
+  --bg-secondary: #eae7e0;
+  --surface: #ffffff;
+  --surface-elevated: #f9f8f5;
+  --fg: #111111;
+  --fg-secondary: #4a4a4c;
+  --fg-muted: #767678;
+  --accent: #1d4ed8;
+  --accent-fg: #ffffff;
+  --accent-soft: rgba(29, 78, 216, 0.09);
+  --border-subtle: rgba(17, 17, 17, 0.10);
+  --border-strong: rgba(17, 17, 17, 0.24);
+  --glass-bg: rgba(244, 242, 237, 0.80);
+  --grid-line: rgba(17, 17, 17, 0.045);
+  --shader-a: #f4f2ed;
+  --shader-b: #e2dfd7;
+  --shader-accent: #1d4ed8;
+  color-scheme: light;
+}
+
+[data-theme="liquid-chrome"] {
+  --bg: #111214;
+  --bg-secondary: #181a1d;
+  --surface: #1f2124;
+  --surface-elevated: #282a2e;
+  --fg: #f4f2ed;
+  --fg-secondary: #b8b9bc;
+  --fg-muted: #808285;
+  --accent: #c8c9cc;
+  --accent-fg: #090909;
+  --accent-soft: rgba(200, 201, 204, 0.14);
+  --border-subtle: rgba(244, 242, 237, 0.10);
+  --border-strong: rgba(244, 242, 237, 0.24);
+  --glass-bg: rgba(17, 18, 20, 0.78);
+  --grid-line: rgba(200, 201, 204, 0.045);
+  --shader-a: #101113;
+  --shader-b: #2a2d32;
+  --shader-accent: #d4d6da;
+  color-scheme: dark;
+}
+
+[data-theme="cyber-lab"] {
+  --bg: #080d0b;
+  --bg-secondary: #0d1512;
+  --surface: #121c17;
+  --surface-elevated: #18261f;
+  --fg: #eef3ef;
+  --fg-secondary: #9fb0a6;
+  --fg-muted: #6c7c73;
+  --accent: #7ce2a0;
+  --accent-fg: #06120a;
+  --accent-soft: rgba(124, 226, 160, 0.12);
+  --border-subtle: rgba(238, 243, 239, 0.10);
+  --border-strong: rgba(124, 226, 160, 0.26);
+  --glass-bg: rgba(8, 13, 11, 0.78);
+  --grid-line: rgba(124, 226, 160, 0.04);
+  --shader-a: #080d0b;
+  --shader-b: #16241d;
+  --shader-accent: #7ce2a0;
+  color-scheme: dark;
+}
+
+[data-theme="blueprint"] {
+  --bg: #071222;
+  --bg-secondary: #0b1a30;
+  --surface: #0f223b;
+  --surface-elevated: #142c4c;
+  --fg: #eff4fa;
+  --fg-secondary: #9cb2cc;
+  --fg-muted: #6881a0;
+  --accent: #5b9eff;
+  --accent-fg: #050f1d;
+  --accent-soft: rgba(91, 158, 255, 0.14);
+  --border-subtle: rgba(239, 244, 250, 0.11);
+  --border-strong: rgba(91, 158, 255, 0.3);
+  --glass-bg: rgba(7, 18, 34, 0.80);
+  --grid-line: rgba(91, 158, 255, 0.08);
+  --shader-a: #071222;
+  --shader-b: #102a4e;
+  --shader-accent: #5b9eff;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   BASE & RESET
+   ============================================================ */
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  overflow-x: clip;
+  min-height: 100svh;
+  transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* View Transition radial theme reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fg-secondary);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button {
+    cursor: none;
+  }
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select {
+    cursor: text;
+  }
+}
+
+/* ============================================================
+   EDITORIAL TYPOGRAPHY
+   ============================================================ */
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-feature-settings: "tnum" on, "lnum" on;
+  letter-spacing: 0.06em;
+}
+
+.text-hero {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 9.6vw, 8.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+
+.text-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.038em;
+  font-weight: 600;
+}
+
+.hairline-t {
+  border-top: 1px solid var(--border-subtle);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+}
+
+.tech-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.noise-overlay {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.75;
+}
+
+/* ============================================================
+   KEYFRAMES
+   ============================================================ */
+
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-120%) skewX(-18deg); }
+  100% { transform: translateX(220%) skewX(-18deg); }
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(2.0); opacity: 0; }
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes circuit-dash {
+  to { stroke-dashoffset: -240; }
+}
+
+@keyframes border-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ripple-out {
+  from { transform: translate(-50%, -50%) scale(0); opacity: 0.45; }
+  to { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-circuit-dash {
+  animation: circuit-dash 10s linear infinite;
+}
+
+/* Global 21st.dev Kinetic Button System (magnetic feel, beam border, liquid sheen) */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes aura-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 0%, transparent); }
+  50% { box-shadow: 0 0 32px -8px color-mix(in srgb, var(--accent) 42%, transparent); }
+}
+
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes beam-rotate {
+  to { --beam-angle: 360deg; }
+}
+
+.anime-btn,
+button:not([role="switch"]):not([data-plain="true"]),
+a.btn-kinetic {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease,
+    color 0.28s ease,
+    box-shadow 0.3s ease;
+}
+
+.anime-btn::after,
+a.btn-kinetic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-140%) skewX(-24deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  pointer-events: none;
+}
+
+.anime-btn:hover,
+a.btn-kinetic:hover {
+  transform: translateY(-2px) scale(1.022);
+  box-shadow: 0 12px 34px -10px color-mix(in srgb, var(--accent) 52%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.anime-btn:hover::after,
+a.btn-kinetic:hover::after {
+  animation: shimmer-sweep 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.anime-btn:active,
+button:not([role="switch"]):active,
+a.btn-kinetic:active {
+  transform: translateY(0px) scale(0.955);
+}
+
+/* Flagship 21st.dev Rotating Conic Border Beam Button */
+.btn-21-beam {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    color-mix(in srgb, var(--border-strong) 80%, transparent) 0deg,
+    var(--accent) 70deg,
+    rgba(255, 255, 255, 0.85) 95deg,
+    var(--accent) 120deg,
+    color-mix(in srgb, var(--border-strong) 80%, transparent) 190deg
+  );
+  animation: beam-rotate 3.8s linear infinite;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+
+.btn-21-beam:hover {
+  transform: translateY(-2px) scale(1.025);
+  box-shadow: 0 16px 40px -12px color-mix(in srgb, var(--accent) 62%, transparent);
+}
+
+.btn-21-beam:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.btn-21-beam-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--bg) 92%, var(--surface));
+  color: var(--fg);
+  padding: 0.8rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+@layer components {
+  /* Glassy Animated Taskbar Capsule Buttons */
+  .nav-glass-pill {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid color-mix(in srgb, var(--border-subtle) 95%, transparent);
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--fg) 8%, transparent) 0%,
+      color-mix(in srgb, var(--glass-bg) 72%, transparent) 100%
+    );
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+      0 6px 18px -10px rgba(0, 0, 0, 0.45);
+    transition:
+      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.28s ease,
+      color 0.25s ease,
+      box-shadow 0.32s ease,
+      background 0.28s ease;
+  }
+
+  .nav-glass-pill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-140%) skewX(-24deg);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.26),
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .nav-glass-pill:hover {
+    transform: translateY(-1.5px) scale(1.035);
+    border-color: color-mix(in srgb, var(--accent) 58%, rgba(255, 255, 255, 0.24));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28),
+      0 10px 26px -10px color-mix(in srgb, var(--accent) 58%, transparent);
+  }
+
+  .nav-glass-pill:hover::after {
+    animation: shimmer-sweep 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .nav-glass-pill:active {
+    transform: translateY(0) scale(0.96);
+  }
+
+  .project-image-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-image-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-135%) skewX(-20deg);
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.16) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .group:hover .project-image-sheen::after {
+    animation: shimmer-sweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5s ease-in-out infinite;
+}
+
+.animate-aura-pulse {
+  animation: aura-pulse 3.6s ease-in-out infinite;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-reduced-motion="true"] {
+  scroll-behavior: auto;
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* ============================================================
+   RECRUITER-READY PRINT / SAVE AS PDF STYLESHEET
+   ============================================================ */
+@media print {
+  html, body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  header, footer, canvas, .noise-overlay, [role="dialog"], .no-print {
+    display: none !important;
+  }
+  main {
+    position: static !important;
+    z-index: auto !important;
+  }
+  section {
+    background: transparent !important;
+    border-color: #d4d4d8 !important;
+    padding: 1.5rem 0 !important;
+    break-inside: avoid;
+  }
+  * {
+    color: #111111 !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    text-shadow: none !important;
+  }
+}

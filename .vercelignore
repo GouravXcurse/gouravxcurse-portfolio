@@ -1,0 +1,16 @@
+.git
+.env*
+node_modules
+.next
+out
+*.tsbuildinfo
+*.log
+*.pem
+*.key
+*.pfx
+*.p12
+*.local
+opening-preview
+scripts
+README.md
+ASSET-LICENSES.md

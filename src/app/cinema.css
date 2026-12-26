@@ -1,0 +1,162 @@
+/* The output of the board camera pass is 16:9. Keep its scale independent
+   from the viewport crop so the landing position is measurable on phones. */
+.boot {
+  position:fixed;inset:0;max-width:none;max-height:none;width:100%;height:100%;
+  padding:0;border:0;overflow:hidden;background:#080909;color:#f6f7f4;
+  transition:background-color .55s;
+}
+.boot::backdrop {background:transparent}
+html[data-intro-pending]::before {
+  content:"";position:fixed;inset:0;z-index:2147483647;
+  background:#080909 url(/motion/first.webp?v=2) center/cover no-repeat;
+}
+html[data-intro-pending] body {visibility:hidden}
+@media (max-aspect-ratio:2/3) {
+  html[data-intro-pending]::before {background-size:auto 150vw}
+}
+.boot video {
+  position:absolute;left:50%;top:50%;translate:-50% -50%;max-width:none;
+  height:max(100dvh,56.25vw);width:auto;aspect-ratio:16/9;
+  mask-image:linear-gradient(transparent,black 7%,black 93%,transparent);
+}
+.boot-bar,.boot-track {position:absolute;inset:auto var(--gutter) 5svh;transition:opacity .25s}
+.boot-bar {display:flex;align-items:center;justify-content:space-between;padding-bottom:20px;font:500 12px var(--font-ibm-plex-mono);letter-spacing:.15em;text-transform:uppercase}
+.boot-bar button,.base-left .replay {display:flex;align-items:center;gap:10px;cursor:pointer;text-transform:uppercase;letter-spacing:.1em;font-size:11px;padding:12px 0}
+.boot-bar button svg,.replay svg {color:var(--accent)}
+.boot-bar button {border:1px solid #fff4;border-radius:30px;padding:12px 17px;background:#08090996}
+.boot-bar button:focus-visible {outline:1px solid var(--accent);outline-offset:3px}
+.boot-track {height:2px;background:#fff2}
+.boot-track i {display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--fraction,0));box-shadow:0 0 10px var(--accent)}
+.boot.docking {background:transparent}
+.boot:not(.docking) {background:#080909 url(/motion/first.webp?v=2) center/cover no-repeat}
+.boot.started {background-image:none}
+@media(max-aspect-ratio:2/3){.boot:not(.docking){background-size:auto 150vw}}
+.boot.docking video {mask-image:radial-gradient(ellipse 27% 48% at center,black 84%,transparent)}
+.boot.docking :is(.boot-bar,.boot-track){opacity:0}
+html[data-opening=playing] :is(.mast,.intro-copy,.hero-base,.showpiece) {opacity:0!important}
+html[data-opening=playing] :is(.arm,.intro h1 b,.specialty,.actions,.statement,.hero-base) {animation-name:none}
+html[data-opening=handoff] .mast {animation:navIn .7s ease-out both}
+html[data-opening=handoff] .showpiece {animation:arrival .88s both}
+html[data-opening=handoff] .intro-copy {animation:arrival .64s both}
+@keyframes navIn {from{opacity:0;transform:translateY(-25px)}}
+@keyframes arrival {0%,23%{opacity:0}100%{opacity:1}}
+.base-left {display:flex;align-items:center;gap:26px}
+.base-left .replay {color:var(--fg-secondary);font-size:10px;padding:4px 0 4px 24px;border-left:1px solid var(--border-strong);transition:color .22s}
+.base-left .replay:hover {color:var(--accent)}
+/* Live hero package */
+.chip {width:30%;left:29.5%;top:-2.5%;aspect-ratio:1;animation:suspend 6.6s ease-in-out infinite}
+@keyframes suspend {50%{translate:0 -8%}}
+.chip:before {inset:-44%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 20%,transparent),transparent)}
+.inspect-trigger {pointer-events:auto;position:absolute!important;inset:0;cursor:zoom-in;overflow:visible!important;border:0;background:none}
+.silicon {position:relative;width:100%;height:100%}
+.silicon canvas,.silicon img {position:absolute;inset:0;width:100%;height:100%}
+.silicon:has(canvas) img {display:none}
+.inspect-trigger span {
+  display:flex;align-items:center;gap:7px;position:absolute;left:99%;top:47%;
+  font:500 clamp(9px,.72vw,12px) var(--font-ibm-plex-mono);text-transform:uppercase;
+  padding:8px 10px;letter-spacing:.1em;color:var(--fg);border-radius:30px;
+  background:var(--glass-bg);border:1px solid var(--border-subtle);transition:.26s
+}
+.inspect-trigger span svg {color:var(--accent)}
+.inspect-trigger:is(:hover,:focus-visible) span {border-color:var(--accent);translate:3px 0}
+.chip .silicon canvas {filter:drop-shadow(0 14px 22px #c5ff4325)}
+.energy {position:absolute;left:44%;top:38%;translate:-50% -50%;width:80%;aspect-ratio:1}
+.energy i {position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 62%,var(--accent) 91%,transparent 92%);mask:radial-gradient(closest-side,transparent 99.26%,black 99.7%,transparent 100%);animation:turn 7s linear infinite;opacity:.58}
+.energy i:nth-child(2){inset:9%;animation:turn 12s linear infinite reverse;opacity:.34}
+.energy i:nth-child(3){inset:19%;animation-duration:4.5s;opacity:.23}
+.dial:after {background:repeating-conic-gradient(var(--fg-muted) 0 .19deg,transparent .22deg 3deg);mask:radial-gradient(closest-side,transparent 97%,black 97.2%);opacity:.36}
+.chip-dialog {pointer-events:auto;position:fixed;margin:auto;inset:0;overflow:auto;max-height:92dvh;width:min(1010px,93vw);border-radius:20px;color:var(--fg);background:var(--bg);border:1px solid var(--border-strong)}
+.chip-dialog[open] {animation:pop .44s cubic-bezier(.16,1,.3,1)}
+@keyframes pop {from{opacity:0;scale:.9}}
+.chip-dialog::backdrop {background:#040506cd;backdrop-filter:blur(16px)}
+.chip-inside {position:relative;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;isolation:isolate}
+.chip-inside .close-chip {position:absolute;right:18px;top:18px;z-index:2;border-radius:50%;border:1px solid var(--border-strong);width:40px;height:40px;display:grid;place-items:center;cursor:pointer}
+.model-stage {aspect-ratio:1;touch-action:none;cursor:grab;background:radial-gradient(closest-side,var(--accent-soft),transparent)}
+.model-stage:active {cursor:grabbing}
+.model-stage img {object-fit:contain;scale:.72;rotate:-16deg}
+.chip-info {padding:57px 42px 42px 12px}
+.chip-info>p,.chip-info i {font:500 11px var(--font-ibm-plex-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.chip-info h2 {font:600 clamp(28px,3vw,42px) var(--font-inter);letter-spacing:-.05em;margin:9px 0 22px}
+.chip-info>div {padding:14px 0;border-top:1px solid var(--border-subtle)}
+.chip-info strong {display:flex;align-items:center;font-size:15px;font-weight:550;gap:13px}
+.chip-info>div p {color:var(--fg-secondary);font-size:13px;line-height:1.5;margin:6px 0 0 31px}
+.chip-info footer {display:flex;background:none;gap:10px;padding:14px 0 0}
+.chip-info footer button {display:flex;align-items:center;gap:9px;justify-content:center;font-size:13px;border:1px solid var(--border-strong);border-radius:32px;padding:11px 16px;cursor:pointer}
+.chip-info footer button:first-child {color:var(--accent-fg);background:var(--accent)}
+.chip-info button:hover,.close-chip:hover {border-color:var(--accent)}
+html:has(.chip-dialog[open]) {overflow:hidden}
+@media(max-width:760px),(max-aspect-ratio:1/1) {
+  .base-left {position:absolute;bottom:calc(100% + 12px);left:5%}
+  .base-left .replay {border:none;padding:10px 0;font-size:9px;text-shadow:0 1px 7px #000}
+  .inspect-trigger span {left:96%;font-size:8px;padding:6px 8px}
+  .boot-bar {font-size:10px}
+}
+@media(max-width:760px){
+  .chip-inside {grid-template-columns:1fr}
+  .chip-info {padding:0 22px 22px}
+  .chip-info>div {padding:10px 0}
+  .model-stage {width:min(86%,36svh);margin:auto}
+  .chip-info footer button {font-size:12px;padding:11px 13px}
+}
+@media(max-height:500px){.boot-bar{padding-bottom:6px}}
+@media print {.boot,.chip-dialog,.replay {display:none!important}}
+
+/* The cover and its drawing always pan and scale together. */
+.hardware-motion {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rotor {animation:rotor 1.18s linear infinite}
+@keyframes rotor {to{transform:rotate(360deg)}}
+.tx-light {animation:transmit 2.5s infinite;filter:drop-shadow(0 0 3px #45aeff)}
+@keyframes transmit {0%,20%,40%,100%{opacity:.1}10%,30%{opacity:1}}
+.oled-look {animation:look 7s infinite;filter:drop-shadow(0 0 3px #fff0c975)}
+.oled-blink {animation:blink 7s infinite}
+@keyframes look {
+  0%,20%,65%,100% {transform:translate(0)}
+  24%,42% {transform:translate(4px,-1.5px)}
+  46%,61% {transform:translate(-3.5px,1.7px)}
+}
+@keyframes blink {
+  0%,15%,18%,59%,62%,100% {transform:scaleY(1)}
+  16.5%,60.5% {transform:scaleY(.1)}
+}
+.power-flow {stroke-dasharray:12 88;animation:current 2.35s linear infinite;filter:drop-shadow(0 0 2px #ffbd41)}
+@keyframes current {to{stroke-dashoffset:-100}}
+.sun-pass {animation:sunlight 5s infinite ease-in-out}
+@keyframes sunlight {0%{transform:translateX(0)}80%,100%{transform:translateX(465px)}}
+.room-light {animation:lights 8s ease infinite;mix-blend-mode:soft-light}
+@keyframes lights {0%,32%,100%{opacity:0}45%,86%{opacity:.32}}
+.home-signal {transform-origin:250px 187px;animation:ping-home 4.4s ease-out infinite both}
+@keyframes ping-home {0%{transform:scale(.05);opacity:0}8%{opacity:1}61%,100%{transform:scale(2.9);opacity:0}}
+
+/* Case studies */
+.case-cover {isolation:isolate}
+.case-art {left:25%;right:-6%;top:5%;animation:focus-hardware 1.45s cubic-bezier(.16,1,.3,1) both}
+@keyframes focus-hardware {from{scale:1.24;opacity:.1}to{scale:1;opacity:1}}
+.case-cover:after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#090909 25%,#090909d4 34%,transparent 65%),
+    linear-gradient(0deg,#090909,transparent 30%,transparent 76%,#090909 95%);
+}
+.case-copy>* {max-width:min(43vw,620px);animation:reveal-text .8s cubic-bezier(.16,1,.3,1) both}
+.case-copy h1 {animation-delay:.12s}
+.case-copy p:last-of-type {animation-delay:.19s;max-width:min(39vw,530px);color:#d6d7d2}
+.case-copy .case-launch {
+  display:inline-flex;align-items:center;gap:12px;border-radius:40px;padding:14px 22px;
+  color:var(--accent-fg);background:var(--accent);margin-top:30px;
+  font-weight:600;font-size:14px;animation-delay:.26s;transition:box-shadow .3s;
+}
+.case-launch:hover {box-shadow:0 0 34px var(--accent-soft)}
+#simulation .lg\:col-span-8,#simulation .lg\:col-span-4 {border-radius:16px}
+@media(max-width:540px){
+  #simulation .top-4.right-4 {top:49px;left:14px;right:auto}
+  #simulation .top-4.left-4 {left:14px;letter-spacing:.08em}
+  #simulation .bottom-3.left-4 {display:none}
+}
+@keyframes reveal-text {from{opacity:0;translate:0 2rem}}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+  .case-cover {min-height:0}
+  .case-art {inset:58px 0 auto;height:76vw}
+  .case-cover:after {background:linear-gradient(#090909 58px,transparent calc(58px + 12vw),transparent 52vw,#090909 calc(58px + 76vw))}
+  .case-copy {padding-top:calc(58px + 64vw)}
+  .case-copy>*,.case-copy p:last-of-type {max-width:100%}
+  .case-copy>p:first-of-type {margin-top:22px}
+}
