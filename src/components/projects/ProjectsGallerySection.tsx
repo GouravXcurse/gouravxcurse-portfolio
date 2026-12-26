@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowUpRight } from "lucide-react";
-import { projects, type ProjectData } from "@/data/projects";
+import { featuredProjects as projects, moreProjects, type ProjectData } from "@/data/projects";
 import { usePortfolioStore, type GalleryMode } from "@/store/usePortfolioStore";
 import { InteractiveMediaFrame } from "@/components/animations/InteractiveMediaFrame";
 import { FadeUp } from "@/components/animations/MotionPrimitives";
@@ -64,7 +64,7 @@ function ProjectCard({
               </div>
               <div className="flex items-end justify-end">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/55 px-3.5 py-1.5 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-white backdrop-blur-md opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-                  Explore 3D <ArrowUpRight className="h-3.5 w-3.5" />
+                  Explore <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </div>
             </div>
@@ -322,6 +322,12 @@ function IndexGallery() {
   );
 }
 
+export function MoreProjectsGrid() {
+  return <div className="build-grid mt-12">
+    {moreProjects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} />)}
+  </div>;
+}
+
 export function ProjectsGallerySection() {
   const galleryMode = usePortfolioStore((s) => s.galleryMode);
   const setGalleryMode = usePortfolioStore((s) => s.setGalleryMode);
@@ -399,6 +405,7 @@ export function ProjectsGallerySection() {
 
       {/* Spatial Z-Depth Scroll Corridor (Full Width) */}
       {galleryMode === "tunnel" && <SpatialScrollCorridor />}
+      <div className="mt-16 flex justify-center"><Link className="case-launch" href="/projects">More Projects <ArrowUpRight size={18} /></Link></div>
     </section>
   );
 }

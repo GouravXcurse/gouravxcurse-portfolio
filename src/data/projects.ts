@@ -1,4 +1,9 @@
+import { processor, wireless, greenhouse } from "./engineering";
+
 export type ProjectSlug =
+  | "rv32i-processor"
+  | "ofdm-simulator"
+  | "esp32-greenhouse"
   | "esp32-drone"
   | "kiro"
   | "smart-solar-monitor"
@@ -12,6 +17,7 @@ export interface ProjectComponentItem {
 }
 
 export interface ProjectData {
+  demoTitle?: string;
   index: string;
   slug: ProjectSlug;
   title: string;
@@ -37,7 +43,6 @@ export interface ProjectData {
   docsUrl: string | null;
   relatedSkillIds: string[];
   route: string;
-  nextSlug: ProjectSlug;
   simulationNotice: string;
   heroMetrics: { label: string; value: string }[];
 }
@@ -47,9 +52,9 @@ export interface ProjectData {
  * Hardware specs that are not yet confirmed are marked with confirmed: false
  * and clearly labeled as conceptual simulation models in the UI.
  */
-export const projects: ProjectData[] = [
+const models: ProjectData[] = [
   {
-    index: "01",
+    index: "05",
     slug: "esp32-drone",
     title: "ESP32 Drone",
     shortTitle: "ESP32 Drone",
@@ -138,7 +143,6 @@ export const projects: ProjectData[] = [
     docsUrl: null,
     relatedSkillIds: ["esp32", "c-cpp", "embedded-c", "i2c", "spi", "sensors", "pcb-design", "robotics"],
     route: "/projects/esp32-drone",
-    nextSlug: "kiro",
     simulationNotice:
       "SIMULATION — Interactive flight telemetry, altitude, battery, and orientation readings are generated locally for demonstration and do not connect to a physical drone.",
     heroMetrics: [
@@ -227,7 +231,6 @@ export const projects: ProjectData[] = [
     docsUrl: null,
     relatedSkillIds: ["esp32-c3", "c-cpp", "embedded-c", "i2c", "sensors", "robotics", "ai-integration"],
     route: "/projects/kiro",
-    nextSlug: "smart-solar-monitor",
     simulationNotice:
       "SIMULATION — Interactive expressions, eye tracking, tilt reactions, and DHT11 temperature/humidity values are simulated in-browser for demonstration.",
     heroMetrics: [
@@ -238,7 +241,7 @@ export const projects: ProjectData[] = [
     ],
   },
   {
-    index: "03",
+    index: "06",
     slug: "smart-solar-monitor",
     title: "Smart Solar Power Monitor",
     shortTitle: "Solar Monitor",
@@ -329,7 +332,6 @@ export const projects: ProjectData[] = [
     docsUrl: null,
     relatedSkillIds: ["esp32", "i2c", "sensors", "iot", "circuit-design", "python", "embedded-c"],
     route: "/projects/smart-solar-monitor",
-    nextSlug: "ai-home-automation",
     simulationNotice:
       "DEMO DATA — All voltage, current, wattage, battery percentage, and chart values are internally consistent simulations for demonstration, not live sensor telemetry.",
     heroMetrics: [
@@ -340,7 +342,7 @@ export const projects: ProjectData[] = [
     ],
   },
   {
-    index: "04",
+    index: "07",
     slug: "ai-home-automation",
     title: "AI Voice Assistant & Home Automation",
     shortTitle: "AI Smart Home",
@@ -423,7 +425,6 @@ export const projects: ProjectData[] = [
       "uart",
     ],
     route: "/projects/ai-home-automation",
-    nextSlug: "esp32-drone",
     simulationNotice:
       "SIMULATION — All lights, fan speeds, doors, appliances, voice intents, and energy readings operate virtually inside this cutaway model. No physical appliances are controlled.",
     heroMetrics: [
@@ -435,8 +436,16 @@ export const projects: ProjectData[] = [
   },
 ];
 
+const [drone, kiro, solar, home] = models;
+export const featuredProjects = [processor, kiro, wireless, greenhouse];
+export const moreProjects = [drone, solar, home];
+export const projects = [...featuredProjects, ...moreProjects];
+
 export const projectCategories = [
   "All",
+  "Digital Design",
+  "Wireless DSP",
+  "Embedded IoT",
   "Embedded & Robotics",
   "Robotics & AI",
   "IoT & Energy",
@@ -448,6 +457,6 @@ export function getProjectBySlug(slug: string): ProjectData | undefined {
 }
 
 export function getNextProject(slug: ProjectSlug): ProjectData {
-  const current = getProjectBySlug(slug) ?? projects[0];
-  return getProjectBySlug(current.nextSlug) ?? projects[0];
+  const index = projects.findIndex((p) => p.slug === slug);
+  return projects[(index + 1) % projects.length];
 }

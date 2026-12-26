@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUp, Github, Instagram, Linkedin, MessageCircle, SlidersHorizontal } from "lucide-react";
 import { profile } from "@/data/profile";
-import { projects } from "@/data/projects";
+import { featuredProjects as projects } from "@/data/projects";
 import { getActiveSocialLinks } from "@/data/social";
 import { useTheme } from "@/hooks/useTheme";
 import { usePortfolioStore } from "@/store/usePortfolioStore";
@@ -89,6 +89,9 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link href="/projects" className="hover:text-[var(--fg)]">More Projects</Link>
+              </li>
               <li>
                 <Link href="/lab" className="hover:text-[var(--fg)] transition-colors">
                   Virtual Lab

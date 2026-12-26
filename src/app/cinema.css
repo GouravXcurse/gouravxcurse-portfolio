@@ -139,7 +139,7 @@ html:has(.chip-dialog[open]) {overflow:hidden}
 .case-copy>* {max-width:min(43vw,620px);animation:reveal-text .8s cubic-bezier(.16,1,.3,1) both}
 .case-copy h1 {animation-delay:.12s}
 .case-copy p:last-of-type {animation-delay:.19s;max-width:min(39vw,530px);color:#d6d7d2}
-.case-copy .case-launch {
+.case-launch {
   display:inline-flex;align-items:center;gap:12px;border-radius:40px;padding:14px 22px;
   color:var(--accent-fg);background:var(--accent);margin-top:30px;
   font-weight:600;font-size:14px;animation-delay:.26s;transition:box-shadow .3s;

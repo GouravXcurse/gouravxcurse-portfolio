@@ -6,7 +6,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowLeft, ArrowRight, Box, ExternalLink } from "lucide-react";
 import { HardwareMotion } from "./HardwareMotion";
-import { getNextProject, type ProjectData } from "@/data/projects";
+import { moreProjects, getNextProject, type ProjectData } from "@/data/projects";
 import { Footer } from "@/components/footer/Footer";
 import { FadeUp } from "@/components/animations/MotionPrimitives";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -20,6 +20,7 @@ export function ProjectCaseStudyShell({
   project,
   interactiveStage,
 }: ProjectCaseStudyShellProps) {
+  const archived = moreProjects.some((p) => p.slug === project.slug);
   const next = getNextProject(project.slug);
   const heroRef = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
@@ -55,11 +56,11 @@ export function ProjectCaseStudyShell({
 
         <div className="case-copy relative z-10 mx-auto w-full max-w-[1440px] px-6 pt-28 pb-12 sm:px-10 md:px-14 md:pb-16">
           <Link
-            href="/#projects"
+            href={archived ? "/projects" : "/#projects"}
             className="inline-flex items-center gap-2 text-xs text-[#B8B9BC] transition-colors hover:text-[#F4F2ED]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            All Work
+            {archived ? "More Projects" : "Selected projects"}
           </Link>
 
           <p className="mt-10 font-mono-tech text-xs text-[#B8B9BC]">
@@ -71,7 +72,7 @@ export function ProjectCaseStudyShell({
           <p className="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-[#B8B9BC]">
             {project.tagline}
           </p>
-          <a href="#simulation" className="case-launch"><Box size={17}/> Explore 3D model</a>
+          <a href="#simulation" className="case-launch"><Box size={17}/> {project.demoTitle ? "Explore demo" : "Explore 3D model"}</a>
         </div>
       </div>
 
@@ -143,19 +144,19 @@ export function ProjectCaseStudyShell({
           </FadeUp>
         </div>
 
-        {/* Dedicated Interactive 3D Demonstration Section */}
+        {/* Dedicated {project.demoTitle ? "Interactive walkthrough" : "Interactive 3D Demonstration"} Section */}
         <section id="simulation" className="py-20 md:py-28 border-b border-[var(--border-subtle)]">
           <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs text-[var(--fg-muted)]">
-                Interactive 3D Demonstration
+                {project.demoTitle ? "Interactive walkthrough" : "Interactive 3D Demonstration"}
               </p>
               <h2 className="mt-2 font-display text-3xl md:text-4xl font-semibold tracking-[-0.03em]">
-                Explore the Hardware Model
+                {project.demoTitle ?? "Explore the Hardware Model"}
               </h2>
             </div>
             <p className="font-mono-tech text-[10px] uppercase tracking-[0.16em] text-[var(--accent)]">
-              Browser Simulation
+              {project.demoTitle ? "Project data" : "Browser Simulation"}
             </p>
           </div>
           {interactiveStage}
@@ -166,7 +167,7 @@ export function ProjectCaseStudyShell({
           <div className="lg:col-span-6 space-y-10">
             <div>
               <h3 className="font-display text-xl font-medium text-[var(--fg)]">
-                Hardware Architecture
+                {project.demoTitle ? "System design" : "Hardware Architecture"}
               </h3>
               <ul className="mt-5 divide-y divide-[var(--border-subtle)] text-sm text-[var(--fg-secondary)]">
                 {project.hardwareArchitecture.map((item) => (
@@ -178,7 +179,7 @@ export function ProjectCaseStudyShell({
             </div>
             <div>
               <h3 className="font-display text-xl font-medium text-[var(--fg)]">
-                Software Architecture
+                {project.demoTitle ? "Implementation" : "Software Architecture"}
               </h3>
               <ul className="mt-5 divide-y divide-[var(--border-subtle)] text-sm text-[var(--fg-secondary)]">
                 {project.softwareArchitecture.map((item) => (

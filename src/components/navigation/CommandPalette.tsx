@@ -67,13 +67,13 @@ export function CommandPalette() {
       { id: "nav-home", group: "Navigate", label: "Home", subtitle: "Engineering portfolio", icon: <ArrowUpRight className="h-4 w-4" />, action: () => { router.push("/#home"); close(); } },
       { id: "nav-about", group: "Navigate", label: "About", subtitle: "Engineering Profile", icon: <ArrowUpRight className="h-4 w-4" />, action: () => { router.push("/#about"); close(); } },
       { id: "nav-skills", group: "Navigate", label: "Skills & Tech Loadout", subtitle: "Interactive Visualizers", icon: <Cpu className="h-4 w-4" />, action: () => { router.push("/#skills"); close(); } },
-      { id: "nav-projects", group: "Navigate", label: "Projects", subtitle: "Selected Hardware Work", icon: <ArrowUpRight className="h-4 w-4" />, action: () => { router.push("/#projects"); close(); } },
+      { id: "nav-projects", group: "Navigate", label: "Projects", subtitle: "Selected engineering work", icon: <ArrowUpRight className="h-4 w-4" />, action: () => { router.push("/#projects"); close(); } },
       { id: "nav-lab", group: "Navigate", label: "Virtual Engineering Lab", subtitle: "3D Bench & Terminal", icon: <Terminal className="h-4 w-4" />, action: () => { router.push("/lab"); close(); } },
       { id: "nav-contact", group: "Navigate", label: "Contact", subtitle: "GitHub and Instagram", icon: <ArrowUpRight className="h-4 w-4" />, action: () => { router.push("/#contact"); close(); } },
     ];
     const proj: CommandItem[] = projects.map((p) => ({
       id: `proj-${p.slug}`,
-      group: "3D Projects",
+      group: "Projects",
       label: p.title,
       subtitle: p.category,
       icon: <ArrowUpRight className="h-4 w-4 text-[var(--accent)]" />,

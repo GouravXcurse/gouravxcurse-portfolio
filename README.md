@@ -2,23 +2,27 @@
 
 **[Visit the portfolio](https://gouravxcurse-portfolio.vercel.app/)** · [Open the virtual lab](https://gouravxcurse-portfolio.vercel.app/lab) · [Run locally](#run-locally)
 
-I build ESP32 projects and use interactive 3D models to explain how they work. This repository contains the portfolio website, its hardware visualizations, and the tools I use to render the opening sequence.
+I explore digital design, wireless communication and embedded systems through interactive models and simulation data. This repository contains the portfolio website and the tools used to render its opening sequence.
 
 <p>
-  <a href="https://gouravxcurse-portfolio.vercel.app/projects/esp32-drone"><img src="public/images/project-drone.jpg" width="24%" alt="Explore the ESP32 quadcopter"></a>
-  <a href="https://gouravxcurse-portfolio.vercel.app/projects/kiro"><img src="public/images/project-kiro.jpg" width="24%" alt="Meet Kiro, the desktop robot"></a>
-  <a href="https://gouravxcurse-portfolio.vercel.app/projects/smart-solar-monitor"><img src="public/images/project-solar.jpg" width="24%" alt="Explore the solar power monitor"></a>
-  <a href="https://gouravxcurse-portfolio.vercel.app/projects/ai-home-automation"><img src="public/images/project-home.jpg" width="24%" alt="Explore the connected home"></a>
+  <a href="https://gouravxcurse-portfolio.vercel.app/projects/rv32i-processor"><img src="public/images/rv32i.webp" width="24%" alt="RV32I processor"></a>
+  <a href="https://gouravxcurse-portfolio.vercel.app/projects/kiro"><img src="public/images/project-kiro.jpg" width="24%" alt="Kiro robot"></a>
+  <a href="https://gouravxcurse-portfolio.vercel.app/projects/ofdm-simulator"><img src="public/images/ofdm.webp" width="24%" alt="OFDM spectrum"></a>
+  <a href="https://gouravxcurse-portfolio.vercel.app/projects/esp32-greenhouse"><img src="public/images/greenhouse.webp" width="24%" alt="ESP32 greenhouse"></a>
 </p>
 
-## Hardware projects
+## Featured projects
 
-| Project | Engineering focus |
+| Project | Explore |
 | --- | --- |
-| [ESP32 Drone](https://gouravxcurse-portfolio.vercel.app/projects/esp32-drone) | How motion sensing, motor control, and telemetry fit together in a quadcopter. |
-| [Kiro Desktop Robot](https://gouravxcurse-portfolio.vercel.app/projects/kiro) | How an ESP32-C3 Mini pairs touch and motion inputs with animated OLED eyes. |
-| [Smart Solar Power Monitor](https://gouravxcurse-portfolio.vercel.app/projects/smart-solar-monitor) | How two INA219 sensors feed a local display and a web dashboard. The online demo uses simulated readings. |
-| [Voice Assistant & Home Automation](https://gouravxcurse-portfolio.vercel.app/projects/ai-home-automation) | An ESP32-S3 concept for controlling appliances with voice commands, online and offline. |
+| [RV32I Processor](https://gouravxcurse-portfolio.vercel.app/projects/rv32i-processor) | Step through a forwarding chain in a five-stage RISC-V pipeline. |
+| [Kiro Desktop Robot](https://gouravxcurse-portfolio.vercel.app/projects/kiro) | Inspect an ESP32-C3 companion with animated OLED eyes. |
+| [OFDM Simulator](https://gouravxcurse-portfolio.vercel.app/projects/ofdm-simulator) | Compare bit error rates under Gaussian noise and Rayleigh fading. |
+| [ESP32 Smart Greenhouse](https://gouravxcurse-portfolio.vercel.app/projects/esp32-greenhouse) | Replay a simulated watering cycle and a low-water lockout. |
+
+**[More Projects](https://gouravxcurse-portfolio.vercel.app/projects)** · ESP32 Drone · Smart Solar Power Monitor · Voice Assistant & Home Automation
+
+The new walkthroughs use a test program and recorded simulation results. Original MIT project credits belong to EE-VLSI (RISC-V reference material), Sohan (OFDM) and Nima Taraghi (greenhouse).
 
 ## Inside the portfolio
 

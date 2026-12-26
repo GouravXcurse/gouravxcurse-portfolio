@@ -36,7 +36,7 @@ export function RecruiterSnapshot() {
     },
     {
       label: "Portfolio Scope",
-      value: `${projects.length} Interactive 3D Case Studies`,
+      value: `${projects.length} Interactive Case Studies`,
       detail: "Interactive simulations and prototypes",
     },
   ];
@@ -97,7 +97,7 @@ export function RecruiterSnapshot() {
           ))}
         </div>
         <div className="hidden print:block">
-          <h3>Selected projects</h3>
+          <h3>Project catalog</h3>
           {projects.map(project=><p key={project.slug}><strong>{project.title}</strong> — {project.tagline}</p>)}
         </div>
       </div>
